@@ -26,6 +26,6 @@ npm run preview
 
 - Phone: `082933 64040`
 - Address: SB Gorai Rd, Master Para, Islampur, Chelidanga, Asansol, West Bengal 713301
-- Google rating shown on site: 5.0 from 30 reviews
+- Google rating shown on site: 5.0 from 34 reviews (verified on Google Maps on 2026-12-02)
 
 Before publishing, confirm that the enquiry number is WhatsApp-enabled and that the listed services match the business's current offerings.

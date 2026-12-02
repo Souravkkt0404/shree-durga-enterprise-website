@@ -23,6 +23,8 @@ const internationalNumber = '918293364040'
 const displayPhone = '082933 64040'
 const phoneLink = `tel:+${internationalNumber}`
 const currentYear = new Date().getFullYear()
+const googleListing =
+  'https://www.google.com/maps/place/SD+RO+SERVICE/@23.6768157,86.9686407,17z/data=!3m1!4b1!4m6!3m5!1s0x39f71f0009d9a739:0x75e03a32b0a7af44!8m2!3d23.6768157!4d86.9686407!16s%2Fg%2F11mt7xt2z_'
 
 const serviceCards = [
   {
@@ -139,7 +141,7 @@ function App() {
                   {Array.from({ length: 5 }, (_, index) => <Star key={index} size={15} fill="currentColor" />)}
                 </div>
                 <strong>5.0</strong>
-                <span>from 30 Google reviews</span>
+                <span>from 34 Google reviews</span>
               </div>
             </div>
             <div className="hero__visual">
@@ -220,9 +222,9 @@ function App() {
         <section className="review-band">
           <div className="container review-band__inner">
             <span className="review-band__icon"><Star size={25} fill="currentColor" /></span>
-            <div><strong>Rated 5.0 by our customers</strong><span>30 Google reviews for SD RO Service</span></div>
-            <a href="https://www.google.com/search?q=SD+RO+Service+Asansol" target="_blank" rel="noreferrer">
-              Find us on Google <ArrowRight size={16} />
+            <div><strong>Rated 5.0 on Google</strong><span>34 Google reviews for SD RO Service</span></div>
+            <a href={googleListing} target="_blank" rel="noreferrer">
+              Read Google reviews <ArrowRight size={16} />
             </a>
           </div>
         </section>
