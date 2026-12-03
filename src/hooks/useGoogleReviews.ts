@@ -24,7 +24,8 @@ function parseGoogleReviews(value: unknown): GoogleReviewsResponse {
     if (
       typeof review.id !== 'string' ||
       typeof review.reviewerName !== 'string' ||
-      typeof review.rating !== 'number' ||
+      (review.reviewerPhotoUrl !== undefined && typeof review.reviewerPhotoUrl !== 'string') ||
+      (typeof review.rating !== 'number' && review.rating !== null) ||
       typeof review.comment !== 'string' ||
       typeof review.createdAt !== 'string'
     ) {
@@ -34,9 +35,15 @@ function parseGoogleReviews(value: unknown): GoogleReviewsResponse {
     return {
       id: review.id,
       reviewerName: review.reviewerName,
+      ...(typeof review.reviewerPhotoUrl === 'string'
+        ? { reviewerPhotoUrl: review.reviewerPhotoUrl }
+        : {}),
       rating: review.rating,
       comment: review.comment,
       createdAt: review.createdAt,
+      ...(typeof review.displayDate === 'string'
+        ? { displayDate: review.displayDate }
+        : {}),
     }
   })
 

@@ -1,7 +1,7 @@
 import { Phone } from 'lucide-react'
 import { displayPhone, phoneLink } from '../constants/business'
 import { containerClasses } from '../styles'
-
+import logo from '../assets/shree-durga-logo.png';
 const currentYear = new Date().getFullYear()
 
 export default function SiteFooter() {
@@ -9,7 +9,7 @@ export default function SiteFooter() {
     <footer className="bg-[#102f38] text-[#d3e1df]">
       <div className={`${containerClasses} flex min-h-[107px] items-center justify-between gap-[25px] max-[700px]:min-h-[135px] max-[700px]:flex-wrap max-[700px]:gap-3 max-[700px]:pt-5 max-[700px]:pb-[17px]`}>
         <a className="inline-flex items-center gap-[11px] no-underline" href="#home">
-          <img className="block h-16 w-16 rounded-full bg-white object-cover" src="/logo.ico" alt="" />
+          <img className="block h-16 w-16 rounded-full bg-white object-cover" src={logo} alt="" />
           <span className="flex flex-col gap-[3px]">
             <strong className="font-manrope text-[14px] font-extrabold leading-none tracking-[1px] text-white">
               SHREE DURGA

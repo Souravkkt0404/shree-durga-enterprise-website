@@ -1,9 +1,11 @@
 export type GoogleReview = {
   id: string
   reviewerName: string
-  rating: number
+  reviewerPhotoUrl?: string
+  rating: number | null
   comment: string
   createdAt: string
+  displayDate?: string
 }
 
 export type GoogleReviewsResponse = {

@@ -1,7 +1,7 @@
 export const containerClasses =
   'mx-auto w-[calc(100%_-_64px)] max-w-[1120px] max-[700px]:w-[calc(100%_-_40px)] max-[700px]:max-w-[540px]'
 
-export const sectionPaddingClasses = 'py-[94px] max-[700px]:py-[66px]'
+export const sectionPaddingClasses = 'py-[54px] max-[700px]:py-[66px]'
 
 export const eyebrowClasses =
   'flex items-center gap-[9px] text-[10px] font-bold tracking-[1.8px] text-[#56817d]'

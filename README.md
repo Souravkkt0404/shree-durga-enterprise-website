@@ -33,7 +33,7 @@ npm run preview
 
 ## Google Business Profile reviews on Vercel
 
-The `/api/reviews` function fetches and paginates the location's reviews from the official Business Profile API. The carousel displays the returned Google review text and live rating/count; it does not use a Google search link or hard-coded review data.
+The `/api/reviews` function fetches and paginates the location's reviews from the official Business Profile API. The carousel displays each review's author, rating, text, and date, plus the Google profile photo when available (otherwise the author's initial). If the API is unavailable, the carousel uses the review text supplied by the business; ratings not present in that supplied text are shown as unavailable rather than guessed.
 
 Before deploying:
 

@@ -1,6 +1,8 @@
 import AboutSection from './components/AboutSection'
 import ContactSection from './components/ContactSection'
 import GoogleReviewsSection from './components/GoogleReviewsSection'
+import BrandStrip from './components/BrandStrip'
+import FloatingContact from './components/FloatingContact'
 import HeroSection from './components/HeroSection'
 import ServicesSection from './components/ServicesSection'
 import SiteFooter from './components/SiteFooter'
@@ -17,12 +19,14 @@ function App() {
       <SiteHeader />
       <main>
         <HeroSection googleReviews={googleReviews} />
+        <BrandStrip />
         <ServicesSection />
         <AboutSection />
         <GoogleReviewsSection googleReviews={googleReviews} reviewsError={reviewsError} />
         <ContactSection />
       </main>
       <SiteFooter />
+      <FloatingContact />
     </>
   )
 }

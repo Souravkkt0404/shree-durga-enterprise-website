@@ -1,6 +1,6 @@
 import { ArrowRight, Droplets, Flame, Wind } from 'lucide-react'
 import { whatsappEnquiryLink } from '../constants/business'
-import { eyebrowClasses } from '../styles'
+import SectionHeading from './SectionHeading'
 
 const productCards = [
   {
@@ -29,17 +29,13 @@ const productCards = [
 export default function ProductRangeSection() {
   return (
     <div className="mt-[66px] border-t border-[#e8efeb] pt-[54px] max-[700px]:mt-[49px] max-[700px]:pt-[42px]">
-      <div className="mb-[30px] flex items-end justify-between gap-8 max-[700px]:mb-[23px] max-[700px]:block">
-        <div>
-          <div className={eyebrowClasses}>OUR PRODUCT RANGE</div>
-          <h3 className="mt-[13px] font-manrope text-[clamp(29px,3.2vw,38px)] font-extrabold leading-[1.22] tracking-[-1.5px] text-ink max-[700px]:text-[31px]">
-            Everyday essentials.<br /><span className="text-blue">Smarter choices.</span>
-          </h3>
-        </div>
-        <p className="mb-[5px] max-w-[390px] text-[13px] leading-[1.8] text-muted max-[700px]:mt-[13px] max-[700px]:text-xs">
-          Tell us what your home needs. We’ll help you explore suitable options across the brands we deal in.
-        </p>
-      </div>
+      <SectionHeading
+        as="h3"
+        className="mb-[40px] max-[700px]:mb-[26px]"
+        eyebrow="Our product range"
+        title="Everyday essentials. Smarter choices."
+        subtitle="Tell us what your home needs. We’ll help you explore suitable options across the brands we deal in."
+      />
       <div className="grid grid-cols-3 gap-[17px] max-[700px]:grid-cols-1 max-[700px]:gap-3">
         {productCards.map(({ icon: Icon, eyebrow, title, text, enquiry }) => (
           <article

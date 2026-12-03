@@ -1,5 +1,7 @@
-import { ArrowRight, Check, Droplets } from 'lucide-react'
-import { containerClasses, eyebrowClasses, sectionPaddingClasses, sectionTitleClasses } from '../styles'
+import { ArrowRight, Droplets } from 'lucide-react'
+import { GiCheckMark } from 'react-icons/gi'
+import { containerClasses, sectionPaddingClasses } from '../styles'
+import SectionHeading from './SectionHeading'
 
 export default function AboutSection() {
   return (
@@ -31,31 +33,28 @@ export default function AboutSection() {
           </div>
         </div>
         <div>
-          <div className={eyebrowClasses}>A NEIGHBOURHOOD BUSINESS</div>
-          <h2 className={`${sectionTitleClasses} mb-[17px] max-w-[470px]`}>
-            Here to make clean water <span className="text-blue">feel simple.</span>
-          </h2>
-          <p className="m-0 text-[13px] leading-[1.85] text-[#6a7b7e]">
-            Shree Durga Enterprise is a water purification service based in Asansol.
-            We believe finding help for your RO purifier should be straightforward,
-            personal and close to home.
-          </p>
+          <SectionHeading
+            align="left"
+            eyebrow="A neighbourhood business"
+            title="Here to make clean water feel simple."
+            subtitle="Shree Durga Enterprise is a water purification service based in Asansol. We believe finding help for your RO purifier should be straightforward, personal and close to home."
+          />
           <ul className="my-[23px] grid list-none gap-[13px] p-0 text-xs text-[#425b60]">
             <li className="flex items-center gap-[10px]">
-              <span className="grid size-5 place-items-center rounded-full bg-[#dfeee7] text-[#378376]">
-                <Check size={14} />
+              <span className="grid size-5 place-items-center  text-[#378376]">
+                <GiCheckMark size={13} />
               </span>
               Helpful guidance for your water purifier
             </li>
             <li className="flex items-center gap-[10px]">
-              <span className="grid size-5 place-items-center rounded-full bg-[#dfeee7] text-[#378376]">
-                <Check size={14} />
+              <span className="grid size-5 place-items-center  text-[#378376]">
+                <GiCheckMark size={13} />
               </span>
               Local service in Asansol
             </li>
             <li className="flex items-center gap-[10px]">
-              <span className="grid size-5 place-items-center rounded-full bg-[#dfeee7] text-[#378376]">
-                <Check size={14} />
+              <span className="grid size-5 place-items-center text-[#378376]">
+                <GiCheckMark size={13} />
               </span>
               Easy, direct phone enquiries
             </li>

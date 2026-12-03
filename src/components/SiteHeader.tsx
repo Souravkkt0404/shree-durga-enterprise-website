@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { Menu, Phone, X } from 'lucide-react'
+import { Menu, X } from 'lucide-react'
+import logo from '../assets/shree-durga-logo.png'
 import { phoneLink } from '../constants/business'
 import { buttonClasses, containerClasses } from '../styles'
 
@@ -11,15 +12,23 @@ export default function SiteHeader() {
     <header className="sticky top-0 z-20 border-b border-[#0a0a0a] bg-white">
       <div className={`${containerClasses} flex min-h-[78px] items-center justify-between max-[700px]:min-h-[68px]`}>
         <a
-          className="inline-flex items-center gap-[11px] no-underline"
+          className="inline-flex items-center gap-3 no-underline max-[700px]:gap-2"
           href="#home"
           aria-label="Shree Durga Enterprise home"
         >
           <img
-            className="block w-[150px] h-[80px] object-contain max-[700px]:h-[56px] max-[700px]:w-[56px]"
-            src="/logo.ico"
+            className="block h-[60px] w-[60px] shrink-0 object-contain max-[700px]:h-[46px] max-[700px]:w-[46px]"
+            src={logo}
             alt=""
           />
+          <span className="flex flex-col leading-none">
+            <span className="font-manrope text-[clamp(17px,2.2vw,21px)] font-extrabold tracking-[-0.6px] text-ink max-[700px]:text-[16px]">
+              Shree Durga Enterprise
+            </span>
+            <span className="mt-[5px] text-[11px] font-semibold tracking-[0.4px] text-blue max-[700px]:mt-1 max-[700px]:text-[10px]">
+              &nbsp;&nbsp;&nbsp;&nbsp; Pure Service ~ Healthy Life
+            </span>
+          </span>
         </a>
         <button
           type="button"
@@ -60,7 +69,8 @@ export default function SiteHeader() {
             href={phoneLink}
             onClick={closeMenu}
           >
-            <Phone size={16} /> Call now
+            {/* <Phone size={16} /> */}
+            Get an Enquiry ↗ 
           </a>
         </nav>
       </div>

@@ -1,10 +1,11 @@
 import { useDispatch, useSelector } from 'react-redux'
 import { ArrowRight, ChevronDown, Headphones, MapPin, Phone } from 'lucide-react'
 import type { FormEvent } from 'react'
-import { displayPhone, phoneLink, whatsappEnquiryLink } from '../constants/business'
+import { displayPhone, googleMapsLink, phoneLink, whatsappEnquiryLink } from '../constants/business'
 import { resetEnquiry, setEnquiryField } from '../features/enquiry/enquirySlice'
 import type { AppDispatch, RootState } from '../store'
-import { buttonClasses, containerClasses, controlClasses, eyebrowClasses, sectionPaddingClasses, sectionTitleClasses } from '../styles'
+import { buttonClasses, containerClasses, controlClasses, sectionPaddingClasses } from '../styles'
+import SectionHeading from './SectionHeading'
 
 export default function ContactSection() {
   const dispatch = useDispatch<AppDispatch>()
@@ -33,13 +34,13 @@ export default function ContactSection() {
     <section className={`${sectionPaddingClasses} bg-[#f8fbf8]`} id="contact">
       <div className={`${containerClasses} grid grid-cols-[0.9fr_1.1fr] items-center gap-[90px] max-[900px]:gap-[45px] max-[700px]:grid-cols-1 max-[700px]:gap-[33px]`}>
         <div>
-          <div className={eyebrowClasses}>LET'S TALK WATER</div>
-          <h2 className={`${sectionTitleClasses} mb-[13px]`}>
-            Need a hand with<br /><span className="text-blue">your RO purifier?</span>
-          </h2>
-          <p className="mb-[25px] max-w-[370px] text-[13px] leading-[1.75] text-[#6c7d80] max-[700px]:text-xs">
-            Call us or send a quick enquiry. We’ll help you figure out the next step.
-          </p>
+          <SectionHeading
+            align="left"
+            className="mb-[25px]"
+            eyebrow="Let’s talk"
+            title="Need a hand with your purifier, geyser or chimney?"
+            subtitle="Call us or send a quick enquiry. We’ll help you figure out the next step."
+          />
           <a className="group flex w-fit items-center gap-3 no-underline" href={phoneLink}>
             <span className="grid size-[43px] place-items-center rounded-lg bg-[#e5f1ed] text-blue">
               <Phone size={19} />
@@ -52,15 +53,27 @@ export default function ContactSection() {
             </span>
             <ArrowRight className="ml-[7px] text-blue transition-transform group-hover:translate-x-1" size={18} />
           </a>
-          <div className="mt-7 flex gap-[11px] border-t border-[#e1eae6] pt-5 text-blue">
+          <a
+            className="group mt-7 flex gap-[11px] border-t border-[#e1eae6] pt-5 text-blue no-underline"
+            href={googleMapsLink}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Open SD RO SERVICE, Asansol in Google Maps"
+          >
             <MapPin className="shrink-0" size={19} />
-            <div className="grid gap-[5px]">
-              <strong className="text-[11px] text-[#42595e]">Visit our location</strong>
+            <span className="grid gap-[5px]">
+              <strong className="text-[11px] text-[#42595e] transition-colors group-hover:text-blue">
+                Visit our location
+              </strong>
               <span className="text-[10px] leading-[1.65] text-[#7c8b8d]">
                 SB Gorai Rd, Master Para, Islampur,<br />Chelidanga, Asansol, West Bengal 713301
               </span>
-            </div>
-          </div>
+              <span className="inline-flex items-center gap-[5px] text-[10px] font-bold text-[#286f71]">
+                Open in Google Maps
+                <ArrowRight className="transition-transform group-hover:translate-x-1" size={13} />
+              </span>
+            </span>
+          </a>
         </div>
         <form
           className="rounded-[10px] border border-[#e9efec] bg-white p-[29px] shadow-[0_16px_50px_rgba(23,63,59,0.06)] max-[700px]:px-[18px] max-[700px]:py-[22px]"

@@ -11,6 +11,7 @@ const ratingValues = {
 type Review = {
   id: string
   reviewerName: string
+  reviewerPhotoUrl?: string
   rating: number
   comment: string
   createdAt: string
@@ -124,6 +125,9 @@ async function getAllReviews(accessToken: string, accountId: string, locationId:
               ? item.reviewId
               : `review-${reviews.length + 1}`,
           reviewerName: displayName || 'Google reviewer',
+          ...(typeof reviewer.profilePhotoUrl === 'string'
+            ? { reviewerPhotoUrl: reviewer.profilePhotoUrl }
+            : {}),
           rating: mapRating(item.starRating),
           comment: typeof item.comment === 'string' ? item.comment : '',
           createdAt: typeof item.createTime === 'string' ? item.createTime : '',
